@@ -482,6 +482,41 @@ code {
   overflow-wrap: anywhere;
 }
 
+.analogy-strip {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.analogy-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--warn);
+  background: #ffffff;
+  border: 1px solid var(--warn-border);
+  border-radius: 4px;
+  padding: 0.08rem 0.45rem;
+  margin-right: 0.45rem;
+}
+
+.note-analogy {
+  display: block;
+  margin-top: 0.42rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: 5px;
+  background: var(--warn-bg);
+  border-left: 3px solid #d97706;
+  font-size: 0.83rem;
+  color: #78350f;
+  line-height: 1.55;
+}
+
 .stepper-controls {
   display: flex;
   flex-wrap: wrap;

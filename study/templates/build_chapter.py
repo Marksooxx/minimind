@@ -155,6 +155,14 @@ def render_stepper(stepper: dict[str, Any]) -> str:
         file_chips = " ".join(
             render_copy_chip(f["label"], f["copy"]) for f in step.get("files", [])
         )
+        analogy_html = ""
+        if step.get("analogy"):
+            analogy_html = (
+                f'  <div class="analogy-strip">'
+                f'    <span class="analogy-label">💡 大白话类比 / 举个例子</span>'
+                f'    <span>{render_inline_text(step["analogy"])}</span>'
+                f"  </div>"
+            )
         micro_html = ""
         if step.get("microscope"):
             micro_html = (
@@ -175,6 +183,7 @@ def render_stepper(stepper: dict[str, Any]) -> str:
             f'    <div class="stepper-cell"><strong>关键处理</strong>{render_inline_text(step["process"])}</div>'
             f'    <div class="stepper-cell"><strong>输出产物</strong>{render_inline_text(step["output"])}</div>'
             f"  </div>"
+            f"{analogy_html}"
             f"{micro_html}"
             f"</div>"
         )
@@ -329,13 +338,20 @@ def render_code_pair(block: dict[str, Any], commit: str) -> str:
         for ln, code_html in hl_lines
     ]
 
-    note_cards = [
-        f'<button type="button" class="note-card" data-start="{n["start"]}" data-end="{n["end"]}" aria-pressed="false">'
-        f'<span class="note-range">L{n["start"]}–L{n["end"]} · {esc(n["title"])}</span>'
-        f'<span class="note-body">{render_inline_text(n["explain"])}</span>'
-        f"</button>"
-        for n in block["notes"]
-    ]
+    note_cards = []
+    for n in block["notes"]:
+        analogy_span = (
+            f'<span class="note-analogy">💡 {render_inline_text(n["analogy"])}</span>'
+            if n.get("analogy")
+            else ""
+        )
+        note_cards.append(
+            f'<button type="button" class="note-card" data-start="{n["start"]}" data-end="{n["end"]}" aria-pressed="false">'
+            f'<span class="note-range">L{n["start"]}–L{n["end"]} · {esc(n["title"])}</span>'
+            f'<span class="note-body">{render_inline_text(n["explain"])}</span>'
+            f"{analogy_span}"
+            f"</button>"
+        )
 
     return (
         f'<div class="code-pair" data-code-pair>'
