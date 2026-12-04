@@ -177,7 +177,7 @@ def render_stepper(stepper: dict[str, Any]) -> str:
         )
         analogy_html = (
             f'  <div class="analogy-strip">'
-            f'    <span class="analogy-label">类比 / 例子</span>'
+            f'    <span class="analogy-label">💡 类比 / 例子</span>'
             f'    <span>{render_inline_text(step["analogy"])}</span>'
             f"  </div>"
             if step.get("analogy")
@@ -188,7 +188,7 @@ def render_stepper(stepper: dict[str, Any]) -> str:
             mlabel = step.get("microscope_label", "数据样例")
             micro_html = (
                 f'  <div class="microscope-strip">'
-                f'    <span class="microscope-label">{esc(mlabel)}</span>'
+                f'    <span class="microscope-label">🔬 {esc(mlabel)}</span>'
                 f'    <span class="microscope-data">{render_inline_text(step["microscope"])}</span>'
                 f"  </div>"
             )
@@ -381,12 +381,12 @@ def render_code_pair(block: dict[str, Any], commit: str) -> str:
     note_blocks = []
     for n in block["notes"]:
         inline_analogy = (
-            f'<span class="note-analogy">例子 / 类比：{render_inline_text(n["analogy"])}</span>'
+            f'<span class="note-analogy">💡 {render_inline_text(n["analogy"])}</span>'
             if n.get("analogy") and not n.get("fold_analogy")
             else ""
         )
         fold_analogy = (
-            f'<details class="note-fold"><summary>展开生活类比</summary><p>{render_inline_text(n["analogy"])}</p></details>'
+            f'<details class="note-fold"><summary>💡 展开生活类比</summary><p>{render_inline_text(n["analogy"])}</p></details>'
             if n.get("analogy") and n.get("fold_analogy")
             else ""
         )
@@ -471,9 +471,9 @@ def render_experiment(exp: dict[str, Any], sec_id: str, chapter_code: str) -> st
             f'  <div class="exp-step-body">'
             f'    <div class="exp-cmd-col">{cmd_col}</div>'
             f'    <div class="exp-side">'
-            f'      <div class="exp-side-label">成功时看哪里</div>'
+            f'      <div class="exp-side-label">👀 成功时看哪里</div>'
             f'      <div>{render_inline_text(cmd["note"])}</div>'
-            f'      <div class="exp-side-label">实测输出留证（留空导出为“待实测”）</div>'
+            f'      <div class="exp-side-label">📋 实测输出留证（留空导出为“待实测”）</div>'
             f'      <textarea class="exp-log-input" aria-label="{esc(cmd["title"])} 实测记录" placeholder="{esc(placeholder)}"></textarea>'
             f"    </div>"
             f"  </div>"
@@ -494,7 +494,7 @@ def render_experiment(exp: dict[str, Any], sec_id: str, chapter_code: str) -> st
         f'<div class="evidence-bar">'
         f'  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">'
         f'    <span class="section-hint">跑完后一键汇总各步实测记录，直接贴进 <code>study/学习进度.md</code> 或发给 AI 验收。</span>'
-        f'    <button type="button" class="btn btn-sm btn-primary" data-evidence-export data-chapter="{esc(chapter_code)}">生成实验留证 Markdown</button>'
+        f'    <button type="button" class="btn btn-sm btn-primary" data-evidence-export data-chapter="{esc(chapter_code)}">📋 生成实验留证 Markdown</button>'
         f"  </div>"
         f'  <textarea class="summary-area" data-evidence-out hidden readonly aria-label="实验留证 Markdown"></textarea>'
         f"</div>"
@@ -545,7 +545,7 @@ def render_quiz(quiz: dict[str, Any], chapter_code: str) -> str:
         f'  <div class="quiz-grid">{"".join(items_html)}</div>'
         f'  <textarea class="summary-area" data-quiz-summary hidden readonly aria-label="自测与纠错小结"></textarea>'
         f'  <div class="oral-box">'
-        f"    <strong>口述 / 改参思考题（留到对话里一起验证）：</strong>"
+        f"    <strong>🗣️ 口述 / 改参思考题（留到对话里一起验证）：</strong>"
         f'    <p style="margin-top:0.35rem;">{render_inline_text(oral["prompt"])}</p>'
         f'    <details class="fold" style="margin-top:0.6rem;margin-bottom:0;">'
         f"      <summary>先自己想 1 分钟，再展开核对思路</summary>"
@@ -591,14 +591,14 @@ def render_folds(glossary: list[dict[str, str]], cards: list[dict[str, str]]) ->
     )
     return (
         f'<details class="fold">'
-        f"  <summary>本章术语速查表（默认折叠，共 {len(glossary)} 项）</summary>"
+        f"  <summary>📖 本章术语速查表（默认折叠，共 {len(glossary)} 项）</summary>"
         f'  <div class="table-wrap"><table>'
         f"    <thead><tr><th>术语 / 代码标识</th><th>大白话含义</th><th>出现位置</th></tr></thead>"
         f"    <tbody>{g_rows}</tbody>"
         f"  </table></div>"
         f"</details>"
         f'<details class="fold">'
-        f"  <summary>知识卡候选清单（含最小反例；经实操确认后可喊 AI「导出知识卡」）</summary>"
+        f"  <summary>🃏 知识卡候选清单（含最小反例；经实操确认后可喊 AI「导出知识卡」）</summary>"
         f'  <ul style="margin:0;padding-left:1.25rem;">{c_items}</ul>'
         f"</details>"
     )
@@ -693,6 +693,7 @@ def build_chapter_html(data: dict[str, Any], css_path: Path | None = None) -> st
     <div class="topbar-inner">
       <div class="topbar-brand">
         <button type="button" class="btn btn-sm" data-toc-toggle aria-expanded="false" aria-controls="chapter-toc">
+          <span>📑</span>
           <span data-toc-btn-label>本章目录</span>
           <span class="section-hint" data-toc-progress>1 / {len(data["sections"])}</span>
         </button>
@@ -730,7 +731,7 @@ def build_chapter_html(data: dict[str, Any], css_path: Path | None = None) -> st
       {"".join(sections_html)}
 
       <footer class="handoff">
-        <h2>本章产出与下一章承接</h2>
+        <h2>🚀 本章产出与下一章承接</h2>
         <p class="prose">{render_inline_text(handoff["summary"])}</p>
         {next_link}
       </footer>

@@ -7,9 +7,9 @@ CHAPTER = {
     "env_badge": "环境：Windows 11 + RTX 4060 Ti 8GB",
     "output_filename": "ch00_overview.html",
     "quick_review": [
-        {"label": "看分流条件", "target": "sandbox"},
-        {"label": "重跑本章实验", "target": "experiment"},
-        {"label": "看纠错要点", "target": "review"},
+        {"label": "🧭 看分流条件", "target": "sandbox"},
+        {"label": "🧪 重跑本章实验", "target": "experiment"},
+        {"label": "💬 看讨论补充", "target": "review"},
     ],
     "core_question": (
         "这个仓库里几十个文件是怎么串成一条流水线的？"
@@ -17,23 +17,23 @@ CHAPTER = {
     ),
     "hero_boxes": [
         {
-            "label": "前置输入",
+            "label": "📦 前置输入",
             "text": "已克隆本仓库到 `d:\\MarksFilesLocal\\learn\\minimind`，系统已安装 Python 3.11.9 与 `uv` 0.8.14。",
         },
         {
-            "label": "里程碑 ① · 首次推理跑通（必填）",
+            "label": "🎯 里程碑 ① · 首次推理跑通（必填）",
             "text": "在隔离环境中加载官方 64M 权重 `out/full_sft_768.pth` 完成一次短对话，留存完整命令、参数量打印与终端回复，能指明词表、权重与入口路径。",
         },
         {
-            "label": "里程碑 ② · 设备对照完成（进阶对比）",
+            "label": "⚡ 里程碑 ② · 设备对照完成（进阶对比）",
             "text": "同一句短提示分别用 `--device cpu` 和显式 `--device cuda:0` 各跑一次，留存各自的 `tokens/s` 速度对比记录。",
         },
     ],
     "sections": [
         {
             "id": "map",
-            "nav": "1. 仓库全景",
-            "title": "1. 仓库全景：一条文本怎样走完整个 MiniMind-3",
+            "nav": "1. 🗺️ 仓库全景",
+            "title": "1. 🗺️ 仓库全景：一条文本怎样走完整个 MiniMind-3",
             "hint": "主线共 5 步，重训分词器已作为可选支线移出主序列",
             "intro": (
                 "先把全仓几十个文件收拢成 **5 个主线环节**。"
@@ -141,7 +141,7 @@ CHAPTER = {
                     },
                 ],
                 "side_branch": {
-                    "summary": "可选支线（今天不用跑）：重训分词器 trainer/train_tokenizer.py",
+                    "summary": "🌿 可选支线（今天不用跑）：重训分词器 trainer/train_tokenizer.py",
                     "detail": (
                         "主线直接复用 `model/tokenizer.json`，**不要**在第一遍重训词表。"
                         "举个最小反例：如果旧词表里某个编号代表“猫”，重训后虽然总词数仍可能是 6400、参数形状还能通过加载，但同一个编号的含义已变成别的词，混用旧权重会导致编解码彻底错位。重训词表必须与新权重配套，留到第二遍 Ch07 再看。"
@@ -154,8 +154,8 @@ CHAPTER = {
         },
         {
             "id": "sandbox",
-            "nav": "2. 分流沙盒",
-            "title": "2. 先猜再验：eval_llm.py 的两道独立判断",
+            "nav": "2. 🧭 分流沙盒",
+            "title": "2. 🧭 先猜再验：eval_llm.py 的两道独立判断",
             "hint": "先做预测题，再切 4 组案例验证「加载分支」与「提示词分支」各自独立",
             "intro": (
                 "新手读 `eval_llm.py` 最容易把两件事混为一谈：**① 模型权重怎么装进来（`init_model`）** 和 **② 用户的提问怎么拼成输入（`main` 对话循环）**。"
@@ -280,8 +280,8 @@ CHAPTER = {
         },
         {
             "id": "visual-sim",
-            "nav": "3. 推理模拟器",
-            "title": "3. 视觉互动：看清「输入提示 / 模型新生成 / 终端实际显示」三者的边界",
+            "nav": "3. 🎬 推理模拟器",
+            "title": "3. 🎬 视觉互动：看清「输入提示 / 模型新生成 / 终端实际显示」三者的边界",
             "hint": "切换 3 种模式并单步推进；注意普通中文未标虚构 ID，仅真实特殊/模板标记标真实 ID",
             "intro": (
                 "把**模型收到的完整输入、模型逐词追加的新内容、终端实际打印的字符**放在同一块画布里对照。"
@@ -445,8 +445,8 @@ CHAPTER = {
         },
         {
             "id": "code",
-            "nav": "4. 源码对照",
-            "title": "4. 源码 ↔ 大白话双向对照：eval_llm.py 关键两段",
+            "nav": "4. 🔍 源码对照",
+            "title": "4. 🔍 源码 ↔ 大白话双向对照：eval_llm.py 关键两段",
             "hint": "点右栏卡片亮左栏，点左栏蓝色行号也能反向定位右栏（代码正文仍可正常拖选复制）",
             "intro": (
                 "第一遍不必死抠全部 100 行，聚焦“装模型（`init_model`）”和“跑对话（`main`）”两段真实源码。"
@@ -570,8 +570,8 @@ CHAPTER = {
         },
         {
             "id": "experiment",
-            "nav": "5. 动手实验",
-            "title": "5. Windows 11 + RTX 4060 Ti 动手实验与留证",
+            "nav": "5. 🧪 动手实验",
+            "title": "5. 🧪 Windows 11 + RTX 4060 Ti 动手实验与留证",
             "hint": "宽屏左命令右留证；跑完一步勾一步，最后一键导出 Markdown 贴进学习进度.md",
             "intro": (
                 "严格使用 `uv` 隔离环境，**不碰全局 pip**，也**暂不直接 `install -r requirements.txt`**"
@@ -587,7 +587,7 @@ CHAPTER = {
                 "verification": "① `cuda_build: 12.6` 且 `cuda_ok: True` ② 打印并核对实算 SHA-256 ③ 留存 CPU / GPU 各自命令与输出",
                 "test_status": "未实测（跑完在右侧填入输出并导出留证）",
                 "test_status_kind": "untested",
-                "troubleshooting_title": "迷你排障表（报错先查这 4 处）",
+                "troubleshooting_title": "🛠️ 迷你排障表（报错先查这 4 处）",
                 "commands": [
                     {
                         "title": "步骤 1｜建 uv 隔离环境并装最小推理依赖（建议逐条执行）",
@@ -680,8 +680,8 @@ CHAPTER = {
         },
         {
             "id": "quiz",
-            "nav": "6. 随堂小测",
-            "title": "6. 随堂小测（考迁移判断，保留首次误判轨迹）",
+            "nav": "6. 📝 随堂小测",
+            "title": "6. 📝 随堂小测（考迁移判断，保留首次误判轨迹）",
             "hint": "改选正确后，小结仍会保留你第一次的误判，方便沉淀高价值知识卡",
             "intro": (
                 "三道题刻意避开死记按钮，直接考你能不能把规则迁移到没见过的新输入上。"
@@ -783,8 +783,8 @@ CHAPTER = {
         },
         {
             "id": "review",
-            "nav": "7. 讨论补充",
-            "title": "7. 讨论补充与常见问题沉淀",
+            "nav": "7. 💬 讨论补充",
+            "title": "7. 💬 讨论补充与常见问题沉淀",
             "hint": "活讲义沉淀区：后续你在 Ch00 讨论里追问出的要点会持续回写于此",
             "kind": "discussion_notes",
             "content": [
@@ -803,8 +803,8 @@ CHAPTER = {
         },
         {
             "id": "glossary",
-            "nav": "8. 术语与卡片",
-            "title": "8. 术语速查与知识卡候选（默认折叠）",
+            "nav": "8. 📚 术语与卡片",
+            "title": "8. 📚 术语速查与知识卡候选（默认折叠）",
             "hint": "经实操或讨论确认后，随时喊我「导出知识卡」",
             "kind": "folds",
             "content": {
